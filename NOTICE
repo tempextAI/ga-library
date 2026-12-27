@@ -1,0 +1,8 @@
+ga-library
+Copyright (c) 2026 Tempext Corporation. All rights reserved.
+
+This product includes software developed by Tempext Corporation.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party Rust dependencies resolved through Cargo.lock remain subject to
+their respective permissive open-source licenses.

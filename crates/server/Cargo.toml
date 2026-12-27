@@ -1,0 +1,36 @@
+[package]
+name = "ga-library-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Loopback HTTP library catalog, OPDS 1.2 acquisition feed, KOReader kosync, and 40-tool agent invoke server for ga-library"
+readme = "../../README.md"
+keywords = ["library", "opds", "kosync", "http", "mcp"]
+categories = ["web-programming::http-server"]
+
+[lib]
+name = "ga_library_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ga-library-server"
+path = "src/main.rs"
+
+[dependencies]
+axum.workspace = true
+ga-library-core = { path = "../core", version = "0.8.0" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

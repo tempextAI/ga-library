@@ -1,0 +1,59 @@
+name: Bug Report
+description: Report a defect, regression, crash, or unexpected output.
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include minimal reproduction inputs and exact command output so maintainers can verify a fix.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Catalog & Storage (ga-library-core)
+        - Retrieval Engine (BM25 / Vector / Graph / CAS / Page Index)
+        - Adapters (OKF v0.2 / Obsidian / LC Catalog)
+        - HTTP Server / OPDS 1.2 / kosync (ga-library-server)
+        - CLI & MCP Server (ga-library)
+        - Build / Packaging / Dependencies
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `ga-library --version`.
+      placeholder: "ga-library 0.8.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS & Architecture
+      placeholder: "macOS 15 arm64 / Linux x86_64"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps
+      description: Exact command line and minimal sample input.
+      placeholder: |
+        1. Run `ga-library --json health`
+        2. Observe stderr or exit code
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Command Output
+      description: Paste redacted offline `ga-library --json health` output and stderr (remove personal paths or tokens).
+      render: shell

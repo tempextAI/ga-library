@@ -1,0 +1,37 @@
+[package]
+name = "ga-library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+description = "Offline-first library catalog, Library of Congress Card Catalog, hybrid RRF retrieval, OKF/Obsidian adapters, and 40-tool stdio MCP server"
+readme = "../../README.md"
+keywords = ["library", "catalog", "opds", "retrieval", "mcp"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "ga-library"
+path = "src/main.rs"
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/ga-library-v{ version }-{ target }{ archive-suffix }"
+bin-dir = "ga-library-v{ version }-{ target }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[dependencies]
+clap.workspace = true
+clap_complete.workspace = true
+ga-library-core = { path = "../core", version = "0.8.0" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+flate2.workspace = true
+tempfile.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true
